@@ -71,7 +71,7 @@ final globalOptions = {
       'borderColor': '#212121',
       'borderWidth': 0,
       'color': '#212121',
-      'fontFamily': _GLOBAL_FONT_FAMILY,
+      'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
       'fontSize': 13,
       'fontStyle': 'normal'
     }
@@ -89,7 +89,7 @@ final globalOptions = {
       'color': '#212121',
 
       // String - The title's font family.
-      'fontFamily': _GLOBAL_FONT_FAMILY,
+      'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
       // String - The title's font size in pixels.
       'fontSize': 20,
@@ -113,7 +113,7 @@ final globalOptions = {
       'borderColor': '#212121',
       'borderWidth': 2,
       'color': '#212121',
-      'fontFamily': _GLOBAL_FONT_FAMILY,
+      'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
       'fontSize': 13,
       'fontStyle': 'normal',
     },
@@ -130,6 +130,7 @@ final globalOptions = {
 - Each row in the table represents a group of bars
 - Column 0 contains x-axis labels (categories)
 - Columns 1..N represents the series
+
 ## Drawing Options
 Besides the options derived from the global options, a bar chart also has its specific options.
 ```` dart
@@ -142,7 +143,7 @@ Besides the options derived from the global options, a bar chart also has its sp
       'enabled': false,
       'style': {
         'color': '#212121',
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
         'fontSize': 13,
         'fontStyle': 'normal'
       }
@@ -170,7 +171,7 @@ Besides the options derived from the global options, a bar chart also has its sp
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -192,7 +193,7 @@ Besides the options derived from the global options, a bar chart also has its sp
         'color': '#212121',
 
         // String - The title's font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The title's font size.
         'fontSize': 15,
@@ -243,7 +244,7 @@ Besides the options derived from the global options, a bar chart also has its sp
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -265,7 +266,7 @@ Besides the options derived from the global options, a bar chart also has its sp
         'color': '#212121',
 
         // String - The title's font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The title's font size.
         'fontSize': 15,
@@ -286,6 +287,7 @@ Besides the options derived from the global options, a bar chart also has its sp
 ## Data Format
 - Each row in the table represents a gauge
 - Gauge values must be in the range 0..100 (inclusive)
+
 ## Drawing Options
 Besides the options derived from the global options, a gauge chart also has its specific options.
 ```` dart
@@ -301,7 +303,7 @@ Besides the options derived from the global options, a gauge chart also has its 
     // Map - An object that controls the styling of the gauge labels.
     'style': {
       'color': '#212121',
-      'fontFamily': _GLOBAL_FONT_FAMILY,
+      'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
       'fontSize': 13,
       'fontStyle': 'normal'
     }
@@ -315,6 +317,7 @@ Besides the options derived from the global options, a gauge chart also has its 
 - Each row in the table represents a set of data points having the same x-axis location
 - Column 0 contains x-axis labels (categories)
 - Columns 1..N represents the series
+
 ## Drawing Options
 Besides the options derived from the global options, a line chart also has its specific options.
 ```` dart
@@ -337,7 +340,7 @@ Besides the options derived from the global options, a line chart also has its s
       'enabled': false,
       'style': {
         'color': '#212121',
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
         'fontSize': 13,
         'fontStyle': 'normal'
       }
@@ -382,7 +385,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -404,7 +407,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The title's font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The title's font size.
         'fontSize': 15,
@@ -455,7 +458,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -477,7 +480,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The title's font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The title's font size.
         'fontSize': 15,
@@ -497,6 +500,7 @@ Besides the options derived from the global options, a line chart also has its s
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/pie.png)
 ## Data Format
 - Each row in the table represents a pie
+
 ## Drawing Options
 Besides the options derived from the global options, a line chart also has its specific options.
 ```` dart
@@ -518,7 +522,7 @@ Besides the options derived from the global options, a line chart also has its s
 
       'style': {
         'color': 'white',
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
         'fontSize': 13,
         'fontStyle': 'normal'
       }
@@ -533,6 +537,7 @@ Besides the options derived from the global options, a line chart also has its s
 - Each row in the table represents a set of data points having the same x-axis location
 - Column 0 contains x-axis labels (categories)
 - Columns 1..N represents the series
+
 ## Drawing Options
 Besides the options derived from the global options, a radar chart also has its specific options.
 ```` dart
@@ -551,7 +556,7 @@ Besides the options derived from the global options, a radar chart also has its 
       'enabled': false,
       'style': {
         'color': '#212121',
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
         'fontSize': 13,
         'fontStyle': 'normal'
       }
@@ -590,7 +595,7 @@ Besides the options derived from the global options, a radar chart also has its 
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -624,7 +629,7 @@ Besides the options derived from the global options, a radar chart also has its 
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': _GLOBAL_FONT_FAMILY,
+        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
         // String - The labels' font size.
         'fontSize': 13,
