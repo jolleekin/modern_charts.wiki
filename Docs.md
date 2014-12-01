@@ -124,6 +124,8 @@ final globalOptions = {
 };
 ````
 # Bar Chart
+## Example
+![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/bar.png)
 ## Data Format
 - Each row in the table represents a group of bars
 - Column 0 contains x-axis labels (categories)
@@ -279,6 +281,8 @@ Besides the options derived from the global options, a bar chart also has its sp
 };
 ````
 # Gauge Chart
+## Example
+![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/gauge.png)
 ## Data Format
 - Each row in the table represents a gauge
 - Gauge values must be in the range 0..100 (inclusive)
@@ -305,6 +309,8 @@ Besides the options derived from the global options, a gauge chart also has its 
 };
 ````
 # Line Chart
+## Example
+![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/line.png)
 ## Data Format
 - Each row in the table represents a set of data points having the same x-axis location
 - Column 0 contains x-axis labels (categories)
@@ -487,6 +493,8 @@ Besides the options derived from the global options, a line chart also has its s
 };
 ````
 # Pie/Donut Chart
+## Example
+![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/pie.png)
 ## Data Format
 - Each row in the table represents a pie
 ## Drawing Options
@@ -519,6 +527,8 @@ Besides the options derived from the global options, a line chart also has its s
 };
 ````
 # Radar Chart
+## Example
+![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/radar.png)
 ## Data Format
 - Each row in the table represents a set of data points having the same x-axis location
 - Column 0 contains x-axis labels (categories)
