@@ -1,4 +1,4 @@
-# Creating a Chart
+## Creating a Chart
 ```` dart
 // Create the data table.
 var table = new DataTable(
@@ -25,7 +25,7 @@ var options = {
 var chart = new LineChart(container);
 chart.draw(table, options);
 ````
-# Global Options
+## Global Options
 ```` dart
 /// The global drawing options.
 final globalOptions = {
@@ -123,15 +123,15 @@ final globalOptions = {
   }
 };
 ````
-# Bar Chart
-## Example
+## Bar Chart
+### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/bar.png)
-## Data Format
+### Data Format
 - Each row in the table represents a group of bars
 - Column 0 contains x-axis labels (categories)
 - Columns 1..N represents the series
 
-## Drawing Options
+### Drawing Options
 Besides the options derived from the global options, a bar chart also has its specific options.
 ```` dart
 {
@@ -281,14 +281,14 @@ Besides the options derived from the global options, a bar chart also has its sp
   }
 };
 ````
-# Gauge Chart
-## Example
+## Gauge Chart
+### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/gauge.png)
-## Data Format
+### Data Format
 - Each row in the table represents a gauge
 - Gauge values must be in the range 0..100 (inclusive)
 
-## Drawing Options
+### Drawing Options
 Besides the options derived from the global options, a gauge chart also has its specific options.
 ```` dart
 {
@@ -310,15 +310,15 @@ Besides the options derived from the global options, a gauge chart also has its 
   }
 };
 ````
-# Line Chart
-## Example
+## Line Chart
+### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/line.png)
-## Data Format
+### Data Format
 - Each row in the table represents a set of data points having the same x-axis location
 - Column 0 contains x-axis labels (categories)
 - Columns 1..N represents the series
 
-## Drawing Options
+### Drawing Options
 Besides the options derived from the global options, a line chart also has its specific options.
 ```` dart
 {
@@ -495,13 +495,13 @@ Besides the options derived from the global options, a line chart also has its s
   }
 };
 ````
-# Pie/Donut Chart
-## Example
+## Pie/Donut Chart
+### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/pie.png)
-## Data Format
+### Data Format
 - Each row in the table represents a pie
 
-## Drawing Options
+### Drawing Options
 Besides the options derived from the global options, a line chart also has its specific options.
 ```` dart
 {
@@ -530,15 +530,15 @@ Besides the options derived from the global options, a line chart also has its s
   }
 };
 ````
-# Radar Chart
-## Example
+## Radar Chart
+### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/radar.png)
-## Data Format
+### Data Format
 - Each row in the table represents a set of data points having the same x-axis location
 - Column 0 contains x-axis labels (categories)
 - Columns 1..N represents the series
 
-## Drawing Options
+### Drawing Options
 Besides the options derived from the global options, a radar chart also has its specific options.
 ```` dart
 {
