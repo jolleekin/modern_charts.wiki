@@ -1,4 +1,4 @@
-## Creating a Chart
+# Creating a Chart
 ```` dart
 // Create the data table.
 var table = new DataTable(
@@ -25,7 +25,7 @@ var options = {
 var chart = new LineChart(container);
 chart.draw(table, options);
 ````
-## Global Options
+# Global Options
 ```` dart
 /// The global drawing options.
 final globalOptions = {
@@ -34,9 +34,9 @@ final globalOptions = {
     // num - The animation duration in ms.
     'duration': 800,
 
-    // String - Name of the easing function. See [animation.dart] for a full
-    // list of supported values.
-    'easing': 'easeOutCubic',
+    // String|(double t) -> double - Name of an easing function defined in [animation.dart] or
+    // an easing function itself.
+    'easing': easeOutQuint,
 
     // () -> void - The function that is called when the animation is complete.
     'onEnd': null
@@ -61,6 +61,9 @@ final globalOptions = {
 
   // Map - An object that controls the legend.
   'legend': {
+    // (String label) -> String - A function that format the labels.
+    'labelFormatter': null,
+
     // String - The position of the legend relative to the chart area.
     // Supported values: 'left', 'top', 'bottom', 'right', 'none'.
     'position': 'right',
@@ -107,6 +110,9 @@ final globalOptions = {
     // bool - Whether to show the tooltip.
     'enabled': true,
 
+    // (String label) -> String - A function that format the labels.
+    'labelFormatter': null,
+
     // Map - An object that controls the styling of the tooltip.
     'style': {
       'backgroundColor': 'white',
@@ -123,7 +129,8 @@ final globalOptions = {
   }
 };
 ````
-## Bar Chart
+
+# Bar Chart
 ### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/bar.png)
 ### Data Format
@@ -155,13 +162,13 @@ Besides the options derived from the global options, a bar chart also has its sp
     // String - The color of the horizontal grid lines.
     'gridLineColor': '#c0c0c0',
 
-    // String - The width of the horizontal grid lines.
+    // num - The width of the horizontal grid lines.
     'gridLineWidth': 1,
 
     // String - The color of the axis itself.
     'lineColor': '#c0c0c0',
 
-    // String - The width of the axis itself.
+    // num - The width of the axis itself.
     'lineWidth': 1,
 
     // Map - An object that controls the axis labels.
@@ -173,7 +180,7 @@ Besides the options derived from the global options, a bar chart also has its sp
         // String - The labels' font family.
         'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
-        // String - The labels' font size.
+        // num - The labels' font size.
         'fontSize': 13,
 
         // String - The labels' font style.
@@ -181,7 +188,7 @@ Besides the options derived from the global options, a bar chart also has its sp
       }
     },
 
-    // String - The positon of the axis relative to the chart area.
+    // String - The position of the axis relative to the chart area.
     // Supported values: 'bottom'.
     'position': 'bottom',
 
@@ -195,7 +202,7 @@ Besides the options derived from the global options, a bar chart also has its sp
         // String - The title's font family.
         'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
-        // String - The title's font size.
+        // num - The title's font size.
         'fontSize': 15,
 
         // String - The title's font style.
@@ -209,29 +216,21 @@ Besides the options derived from the global options, a bar chart also has its sp
 
   // Map - An object that controls the y-axis.
   'yAxis': const {
-    // String - The color of the vertial grid lines.
+    // String - The color of the vertical grid lines.
     'gridLineColor': '#c0c0c0',
 
-    // String - The width of the vertial grid lines.
+    // num - The width of the vertical grid lines.
     'gridLineWidth': 0,
 
     // String - The color of the axis itself.
     'lineColor': '#c0c0c0',
 
-    // String - The width of the axis itself.
+    // num - The width of the axis itself.
     'lineWidth': 0,
 
     // num - The interval of the tick marks in axis unit. If `null`, this value
     // is automatically calculated.
     'interval': null,
-
-    // num - The maximum value on the axis. If `null`, this value is
-    // automatically calculated.
-    'maxValue': null,
-
-    // num - The minimum value on the axis. If `null`, this value is
-    // automatically calculated.
-    'minValue': null,
 
     // Map - An object that controls the axis labels.
     'labels': const {
@@ -246,15 +245,27 @@ Besides the options derived from the global options, a bar chart also has its sp
         // String - The labels' font family.
         'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
-        // String - The labels' font size.
+        // num - The labels' font size.
         'fontSize': 13,
 
         // String - The labels' font style.
         'fontStyle': 'normal'
-      }
+      },
     },
 
-    // String - The positon of the axis relative to the chart area.
+    // num - The desired maximum value on the axis. If set, the calculated value
+    // is guaranteed to be >= this value.
+    'maxValue': null,
+
+    // num - The minimum interval. If `null`, this value is automatically
+    // calculated.
+    'minInterval': null,
+
+    // num - The desired minimum value on the axis. If set, the calculated value
+    // is guaranteed to be <= this value.
+    'minValue': null,
+
+    // String - The position of the axis relative to the chart area.
     // Supported values: 'left'.
     'position': 'left',
 
@@ -268,7 +279,7 @@ Besides the options derived from the global options, a bar chart also has its sp
         // String - The title's font family.
         'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
 
-        // String - The title's font size.
+        // num - The title's font size.
         'fontSize': 15,
 
         // String - The title's font style.
@@ -281,7 +292,8 @@ Besides the options derived from the global options, a bar chart also has its sp
   }
 };
 ````
-## Gauge Chart
+
+# Gauge Chart
 ### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/gauge.png)
 ### Data Format
@@ -310,7 +322,8 @@ Besides the options derived from the global options, a gauge chart also has its 
   }
 };
 ````
-## Line Chart
+
+# Line Chart
 ### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/line.png)
 ### Data Format
@@ -369,13 +382,13 @@ Besides the options derived from the global options, a line chart also has its s
     // String - The color of the horizontal grid lines.
     'gridLineColor': '#c0c0c0',
 
-    // String - The width of the horizontal grid lines.
+    // num - The width of the horizontal grid lines.
     'gridLineWidth': 1,
 
     // String - The color of the axis itself.
     'lineColor': '#c0c0c0',
 
-    // String - The width of the axis itself.
+    // num - The width of the axis itself.
     'lineWidth': 1,
 
     // Map - An object that controls the axis labels.
@@ -385,7 +398,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -395,7 +408,7 @@ Besides the options derived from the global options, a line chart also has its s
       }
     },
 
-    // String - The positon of the axis relative to the chart area.
+    // String - The position of the axis relative to the chart area.
     // Supported values: 'bottom'.
     'position': 'bottom',
 
@@ -407,7 +420,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The title's font family.
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
 
         // String - The title's font size.
         'fontSize': 15,
@@ -423,29 +436,21 @@ Besides the options derived from the global options, a line chart also has its s
 
   // Map - An object that controls the y-axis.
   'yAxis': {
-    // String - The color of the vertial grid lines.
+    // String - The color of the vertical grid lines.
     'gridLineColor': '#c0c0c0',
 
-    // String - The width of the vertial grid lines.
+    // num - The width of the vertical grid lines.
     'gridLineWidth': 0,
 
     // String - The color of the axis itself.
     'lineColor': '#c0c0c0',
 
-    // String - The width of the axis itself.
+    // num - The width of the axis itself.
     'lineWidth': 0,
 
     // num - The interval of the tick marks in axis unit. If `null`, this value
     // is automatically calculated.
     'interval': null,
-
-    // num - The maximum value on the axis. If `null`, this value is
-    // automatically calculated.
-    'maxValue': null,
-
-    // num - The minimum value on the axis. If `null`, this value is
-    // automatically calculated.
-    'minValue': null,
 
     // Map - An object that controls the axis labels.
     'labels': {
@@ -458,7 +463,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -468,7 +473,19 @@ Besides the options derived from the global options, a line chart also has its s
       }
     },
 
-    // String - The positon of the axis relative to the chart area.
+    // num - The desired maximum value on the axis. If set, the calculated value
+    // is guaranteed to be >= this value.
+    'maxValue': null,
+
+    // num - The minimum interval. If `null`, this value is automatically
+    // calculated.
+    'minInterval': null,
+
+    // num - The desired minimum value on the axis. If set, the calculated value
+    // is guaranteed to be <= this value.
+    'minValue': null,
+
+    // String - The position of the axis relative to the chart area.
     // Supported values: 'left'.
     'position': 'left',
 
@@ -480,7 +497,7 @@ Besides the options derived from the global options, a line chart also has its s
         'color': '#212121',
 
         // String - The title's font family.
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
 
         // String - The title's font size.
         'fontSize': 15,
@@ -495,7 +512,8 @@ Besides the options derived from the global options, a line chart also has its s
   }
 };
 ````
-## Pie/Donut Chart
+
+# Pie/Donut Chart
 ### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/pie.png)
 ### Data Format
@@ -511,6 +529,8 @@ Besides the options derived from the global options, a line chart also has its s
 
   // Map - An object that controls the series.
   'series': {
+    /// bool - Whether to draw the slices counterclockwise.
+    'counterclockwise': false,
 
     // Map - An object that controls the series labels.
     'labels': {
@@ -522,15 +542,19 @@ Besides the options derived from the global options, a line chart also has its s
 
       'style': {
         'color': 'white',
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
         'fontSize': 13,
         'fontStyle': 'normal'
-      }
-    }
-  }
+      },
+    },
+
+    // num - The start angle in degrees. Default is -90, which is 12 o'clock.
+    'startAngle': -90,
+  },
 };
 ````
-## Radar Chart
+
+# Radar Chart
 ### Example
 ![](https://raw.githubusercontent.com/jolleekin/modern_charts/master/doc/images/radar.png)
 ### Data Format
@@ -556,7 +580,7 @@ Besides the options derived from the global options, a radar chart also has its 
       'enabled': false,
       'style': {
         'color': '#212121',
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
         'fontSize': 13,
         'fontStyle': 'normal'
       }
@@ -585,7 +609,7 @@ Besides the options derived from the global options, a radar chart also has its 
     // String - The color of the horizontal grid lines.
     'gridLineColor': '#c0c0c0',
 
-    // String - The width of the horizontal grid lines.
+    // num - The width of the horizontal grid lines.
     'gridLineWidth': 1,
 
     // Map - An object that controls the axis labels.
@@ -595,7 +619,7 @@ Besides the options derived from the global options, a radar chart also has its 
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -608,10 +632,10 @@ Besides the options derived from the global options, a radar chart also has its 
 
   // Map - An object that controls the y-axis.
   'yAxis': {
-    // String - The color of the vertial grid lines.
+    // String - The color of the vertical grid lines.
     'gridLineColor': '#c0c0c0',
 
-    // String - The width of the vertial grid lines.
+    // num - The width of the vertical grid lines.
     'gridLineWidth': 1,
 
     // num - The interval of the tick marks in axis unit. If `null`, this value
@@ -629,7 +653,7 @@ Besides the options derived from the global options, a radar chart also has its 
         'color': '#212121',
 
         // String - The labels' font family.
-        'fontFamily': '"Segoe UI", "Open Sans", Verdana, Arial',
+        'fontFamily': _fontFamily,
 
         // String - The labels' font size.
         'fontSize': 13,
@@ -637,7 +661,11 @@ Besides the options derived from the global options, a radar chart also has its 
         // String - The labels' font style.
         'fontStyle': 'normal'
       }
-    }
+    },
+
+    // num - The minimum interval. If `null`, this value is automatically
+    // calculated.
+    'minInterval': null,
   }
 };
 ````
