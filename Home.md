@@ -173,6 +173,12 @@ Besides the options derived from the global options, a bar chart also has its sp
 
     // Map - An object that controls the axis labels.
     'labels': const {
+      // num - The maximum rotation angle in degrees. Must be <= 90.
+      'maxRotation': 0,
+
+      // num - The minimum rotation angle in degrees. Must be >= -90.
+      'minRotation': -90,
+
       'style': const {
         // String - The labels' color.
         'color': '#212121',
@@ -393,6 +399,12 @@ Besides the options derived from the global options, a line chart also has its s
 
     // Map - An object that controls the axis labels.
     'labels': {
+      // num - The maximum rotation angle in degrees. Must be <= 90.
+      'maxRotation': 0,
+
+      // num - The minimum rotation angle in degrees. Must be >= -90.
+      'minRotation': -90,
+
       'style': {
         // String - The labels' color.
         'color': '#212121',
